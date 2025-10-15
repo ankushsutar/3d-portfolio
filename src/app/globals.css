@@ -1,26 +1,44 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* CSS Reset/Globals */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0A0B10; color: #E7E9F5; }
+
+/* Theme Tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0A0B10;
+  --bg-soft: #0F1120;
+  --fg: #E7E9F5;
+  --fg-muted: #A3A8C5;
+  --accent: #ff1f8b;
+  --brand: #7F56D9;
+}
+.light {
+  --bg: #F7F8FF;
+  --bg-soft: #FFFFFF;
+  --fg: #0B0C12;
+  --fg-muted: #4F5572;
+  --accent: #D31589;
+  --brand: #6E4FCF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Helpers */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.section { padding: 6rem 0; }
+.section-title { font-size: 1.875rem; font-weight: 700; margin-bottom: 1rem; }
+.section-subtitle { color: var(--fg-muted); margin-bottom: 2rem; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.light .card {
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.08);
 }
